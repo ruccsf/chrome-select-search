@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>选中即搜 · 设置</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="logo">选中<br>即搜</div>
+      <div>
+        <h1>选中即搜 · 设置</h1>
+        <p>点击任意一行展开编辑，配置集中在一张列表里</p>
+      </div>
+    </header>
+
+    <main class="panel">
+      <div class="panel-head">
+        <h2>配置</h2>
+        <span class="panel-desc">URL 中用 <code>{q}</code> 表示搜索词（也兼容 %s）</span>
+        <span class="spacer"></span>
+        <button id="addEngineBtn" type="button" class="ghost">+ 添加引擎</button>
+        <button id="presetBtn" type="button" class="ghost">从预设中添加</button>
+      </div>
+      <div id="engineList" class="list"></div>
+    </main>
+
+    <footer class="actions">
+      <button id="saveBtn" class="primary" type="button">保存设置</button>
+      <button id="exportBtn" type="button">导出配置</button>
+      <button id="importBtn" type="button">导入配置</button>
+      <button id="resetBtn" class="danger" type="button">恢复默认</button>
+      <span id="status" class="status"></span>
+    </footer>
+  </div>
+
+  <div id="presetModal" class="modal" hidden>
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>从预设中添加</h3>
+        <button id="closeModalBtn" type="button" class="close">×</button>
+      </div>
+      <div id="presetList" class="preset-grid"></div>
+    </div>
+  </div>
+
+  <input type="file" id="importFile" accept=".json,application/json" hidden>
+
+  <script src="shared.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

@@ -1,0 +1,142 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  width: 360px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+  color: #1f2430;
+  background: #f7f8fb;
+}
+
+.wrap { padding: 16px; }
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.logo { width: 36px; height: 36px; border-radius: 9px; }
+
+.header h1 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 650;
+  letter-spacing: .2px;
+}
+
+.header p {
+  margin: 2px 0 0;
+  font-size: 11px;
+  color: #8a90a0;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid #e7e9f0;
+  border-radius: 10px;
+  padding: 11px 12px 12px;
+  margin-bottom: 14px;
+}
+
+.card label {
+  display: block;
+  font-size: 11px;
+  color: #8a90a0;
+  margin-bottom: 6px;
+}
+
+textarea {
+  width: 100%;
+  resize: vertical;
+  border: 1px solid #dfe3ec;
+  border-radius: 7px;
+  padding: 8px 9px;
+  font: 13px/1.5 inherit;
+  font-family: inherit;
+  color: #1f2430;
+  outline: none;
+  background: #fcfcfe;
+}
+
+textarea:focus {
+  border-color: #6c63ff;
+  background: #fff;
+}
+
+.section-title {
+  font-size: 11px;
+  color: #8a90a0;
+  margin-bottom: 8px;
+}
+
+.engine-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 7px;
+}
+
+.engine-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 9px;
+  background: #fff;
+  border: 1px solid #e7e9f0;
+  border-radius: 8px;
+  cursor: pointer;
+  text-align: left;
+  font: 13px inherit;
+  color: #1f2430;
+  transition: border-color .15s, background .15s, transform .1s;
+}
+
+.engine-btn:hover {
+  border-color: #9d96ff;
+  background: #f6f5ff;
+}
+
+.engine-btn:active { transform: scale(.98); }
+
+.engine-icon {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  background: #eef0ff;
+  color: #4f46e5;
+  font-size: 11px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.engine-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px solid #e7e9f0;
+}
+
+.hint { font-size: 10px; color: #9aa0ae; }
+
+.link-btn {
+  border: 0;
+  background: transparent;
+  color: #4f46e5;
+  font: 12px inherit;
+  cursor: pointer;
+  padding: 2px 4px;
+}
+
+.link-btn:hover { text-decoration: underline; }
