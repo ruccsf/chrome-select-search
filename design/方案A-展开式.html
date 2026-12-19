@@ -196,9 +196,7 @@ button.danger:hover { background: #fff1f1; border-color: #f0b8b8; }
 const engines = [
   { icon:'百', name:'百度', url:'https://www.baidu.com/s?wd={q}', hotkey:'Alt+S', referer:false, def:true },
   { icon:'G',  name:'Google', url:'https://www.google.com/search?q={q}', hotkey:'', referer:false, def:false },
-  { icon:'B',  name:'Bing', url:'https://www.bing.com/search?q={q}', hotkey:'Alt+B', referer:false, def:false },
-  { icon:'BT', name:'BT1207', url:'https://bt1207gv.top/search?keyword={q}', hotkey:'Alt+T', referer:true, def:false },
-  { icon:'知', name:'知乎', url:'https://www.zhihu.com/search?q={q}', hotkey:'', referer:false, def:false }
+  { icon:'B',  name:'Bing', url:'https://www.bing.com/search?q={q}', hotkey:'', referer:false, def:false }
 ];
 
 const list = document.getElementById('list');
@@ -253,7 +251,7 @@ const generalRow = `
     </div>
     <div class="detail"><div class="detail-inner"><div class="detail-pad" style="padding-left:14px">
       <div class="field"><label>默认引擎</label><div class="grow">
-        <select><option>百度</option><option>Google</option><option>Bing</option><option>BT1207</option></select>
+        <select><option>百度</option><option>Google</option><option>Bing</option></select>
       </div></div>
       <div class="field"><label>打开方式</label><div class="grow">
         <select><option>新标签页</option><option>当前标签页</option><option>新窗口</option></select>

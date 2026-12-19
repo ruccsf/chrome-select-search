@@ -2,22 +2,13 @@
 
 /* 预设搜索引擎。URL 中的 {q} 会被替换为编码后的搜索词。 */
 const RS_PRESETS = [
-  { id: 'baidu',        name: '百度',          url: 'https://www.baidu.com/s?wd={q}',                  icon: '百', hotkey: 'Alt+S' },
-  { id: 'google',       name: 'Google',        url: 'https://www.google.com/search?q={q}',            icon: 'G'  },
-  { id: 'bing',         name: 'Bing',          url: 'https://www.bing.com/search?q={q}',              icon: 'b'  },
-  { id: 'sogou',        name: '搜狗',          url: 'https://www.sogou.com/web?query={q}',            icon: '搜' },
-  { id: 'so360',        name: '360搜索',       url: 'https://www.so.com/s?q={q}',                     icon: '360' },
-  { id: 'zhihu',        name: '知乎',          url: 'https://www.zhihu.com/search?type=content&q={q}', icon: '知' },
-  { id: 'taobao',       name: '淘宝',          url: 'https://s.taobao.com/search?q={q}',              icon: '淘' },
-  { id: 'jd',           name: '京东',          url: 'https://search.jd.com/Search?keyword={q}',       icon: '京' },
-  { id: 'github',       name: 'GitHub',        url: 'https://github.com/search?q={q}',               icon: 'GH' },
-  { id: 'stackoverflow',name: 'Stack Overflow',url: 'https://stackoverflow.com/search?q={q}',        icon: 'SO' },
-  { id: 'xueshu',       name: '百度学术',      url: 'https://xueshu.baidu.com/s?wd={q}',              icon: '学' },
-  { id: 'bt1207',       name: 'BT1207',        url: 'https://bt1207gv.top/search?keyword={q}',        icon: 'BT', injectReferer: true }
+  { id: 'baidu',  name: '百度',   url: 'https://www.baidu.com/s?wd={q}',      icon: '百', hotkey: 'Alt+S' },
+  { id: 'google', name: 'Google', url: 'https://www.google.com/search?q={q}', icon: 'G'  },
+  { id: 'bing',   name: 'Bing',   url: 'https://www.bing.com/search?q={q}',   icon: 'b'  }
 ];
 
 const RS_DEFAULT_SETTINGS = {
-  engines: RS_PRESETS.slice(0, 5),
+  engines: RS_PRESETS.slice(),
   defaultEngineId: 'baidu',
   openIn: 'newTab',
   showToast: true
