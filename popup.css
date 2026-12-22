@@ -111,7 +111,10 @@ textarea:focus {
   display: flex;
   align-items: center;
   justify-content: center;
+  overflow: hidden;
 }
+
+.engine-icon img { width: 100%; height: 100%; object-fit: contain; background: #fff; }
 
 .engine-name {
   overflow: hidden;

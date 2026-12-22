@@ -160,10 +160,10 @@ function renderEngines() {
       'engine-hotkey', index,
       'rec engine-hotkey' + (recordingEngineIndex === index ? ' on' : '')
     );
-    hkBtn.title = '点击后按下组合键，设置该引擎的页面内快捷键；按 Esc 取消';
+    hkBtn.title = '点击后按下组合键，设置该引擎的页面内快捷键；按 Esc 清除';
     const hkHint = document.createElement('span');
     hkHint.className = 'hint';
-    hkHint.textContent = '　点击后直接按键，Esc 取消';
+    hkHint.textContent = '　点击后直接按键，Esc 清除';
     const hkGrow = document.createElement('div');
     hkGrow.className = 'grow';
     hkGrow.appendChild(hkBtn);
@@ -313,7 +313,15 @@ function startRecording(index) {
     recordingEngineIndex = -1;
     activeRecordHandler = null;
 
-    if (event.key === 'Escape') { renderEngines(); return; }
+    if (event.key === 'Escape' || event.key === 'Esc') {
+      // Esc 清除该引擎已设置的快捷键（空快捷键即不绑定）
+      const had = draft.engines[targetIndex].hotkey;
+      draft.engines[targetIndex].hotkey = '';
+      if (had) markDirty();
+      setStatus(had ? '已清除快捷键，点击“保存设置”后生效' : '已退出录制', 'ok');
+      renderEngines();
+      return;
+    }
     const combo = rsComboFromEvent(event);
     if (combo && rsIsValidCombo(combo)) {
       const dup = draft.engines.find((e, i) => i !== targetIndex && e.hotkey === combo);

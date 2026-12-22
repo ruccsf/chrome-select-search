@@ -25,7 +25,14 @@ function renderEngines() {
 
     const icon = document.createElement('span');
     icon.className = 'engine-icon';
-    icon.textContent = engine.icon || (engine.name || '?').slice(0, 2);
+    if (typeof engine.icon === 'string' && /^data:image\//.test(engine.icon)) {
+      const img = document.createElement('img');
+      img.src = engine.icon;
+      img.alt = '';
+      icon.appendChild(img);
+    } else {
+      icon.textContent = engine.icon || (engine.name || '?').slice(0, 2);
+    }
 
     const name = document.createElement('span');
     name.className = 'engine-name';
