@@ -92,13 +92,18 @@ function rsBuildDnrRules(engines) {
 
 const RS_STORAGE_KEY = 'rsSettings';
 
-/** 把模板与搜索词拼成最终 URL。兼容 {q} 与 %s 两种占位符。 */
+/** 判断 URL 模板是否包含搜索词占位符（{q} 或 %s）。 */
+function rsUrlHasQuery(template) {
+  return /\{q\}|%s/.test(String(template || ''));
+}
+
+/** 把模板与搜索词拼成最终 URL。兼容 {q} 与 %s；两者都不含时直接返回原地址，不拼接搜索词。 */
 function rsBuildUrl(template, query) {
-  const q = encodeURIComponent(query);
-  if (template.indexOf('{q}') !== -1) return template.replace(/\{q\}/g, q);
-  if (template.indexOf('%s') !== -1) return template.replace(/%s/g, q);
-  const sep = template.indexOf('?') === -1 ? '?' : '&';
-  return template + sep + 'q=' + q;
+  const tpl = String(template || '');
+  const q = encodeURIComponent(query == null ? '' : String(query));
+  if (tpl.indexOf('{q}') !== -1) return tpl.replace(/\{q\}/g, q);
+  if (tpl.indexOf('%s') !== -1) return tpl.replace(/%s/g, q);
+  return tpl;
 }
 
 /** 根据键盘事件生成规范化的组合键字符串，例如 Ctrl+Shift+Y。 */

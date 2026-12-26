@@ -59,15 +59,17 @@ async function rsOpenResult(url, openIn) {
 
 async function rsDoSearch(query, engineId) {
   const text = String(query || '').trim();
-  if (!text) return { ok: false, reason: 'empty' };
-
   const settings = await rsGetSettings();
   const engine = rsResolveEngine(settings, engineId);
   if (!engine || !engine.url) return { ok: false, reason: 'no-engine' };
 
+  // URL 不含 {q} / %s 时视为「直接打开链接」，不要求选中文字
+  const direct = !rsUrlHasQuery(engine.url);
+  if (!direct && !text) return { ok: false, reason: 'empty' };
+
   const url = rsBuildUrl(engine.url, text);
   await rsOpenResult(url, settings.openIn);
-  return { ok: true, url, engine: engine.name };
+  return { ok: true, url, engine: engine.name, direct };
 }
 
 /* ---------------- 选中文字 / 页面提示 ---------------- */
@@ -215,8 +217,14 @@ rsSyncRefererRules();
 
 chrome.commands.onCommand.addListener(async (command) => {
   if (command !== 'search-default') return;
+  const settings = await rsGetSettings();
+  const engine = rsResolveEngine(settings, 'default');
+  if (!engine || !engine.url) {
+    await rsToastOnActiveTab('未找到可用的搜索引擎，请到插件设置中配置');
+    return;
+  }
   const query = await rsGetSelection();
-  if (!query) {
+  if (rsUrlHasQuery(engine.url) && !query) {
     await rsToastOnActiveTab('请先在页面中选中要搜索的文字');
     return;
   }

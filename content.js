@@ -56,7 +56,9 @@ document.addEventListener('keydown', (event) => {
   event.preventDefault();
   event.stopPropagation();
 
-  if (!query) {
+  // URL 不含 {q} / %s 的引擎是「直接打开链接」，无选区也可触发
+  const direct = !rsUrlHasQuery(hit.url);
+  if (!direct && !query) {
     if (rsSettings.showToast !== false) rsShowToast('请先在页面中选中要搜索的文字');
     return;
   }
@@ -65,8 +67,12 @@ document.addEventListener('keydown', (event) => {
     { action: 'search', query, engineId: hit.id },
     (response) => {
       if (rsSettings.showToast !== false && response && response.ok) {
-        const preview = query.length > 24 ? query.slice(0, 24) + '…' : query;
-        rsShowToast('已用「' + response.engine + '」搜索：' + preview);
+        if (response.direct) {
+          rsShowToast('已打开「' + response.engine + '」');
+        } else {
+          const preview = query.length > 24 ? query.slice(0, 24) + '…' : query;
+          rsShowToast('已用「' + response.engine + '」搜索：' + preview);
+        }
       }
     }
   );

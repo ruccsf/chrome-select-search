@@ -61,8 +61,10 @@ enginesEl.addEventListener('click', async (event) => {
   const btn = event.target.closest('.engine-btn');
   if (!btn) return;
 
+  const engine = ((settings && settings.engines) || []).find(e => e.id === btn.dataset.id);
+  const needsQuery = !engine || rsUrlHasQuery(engine.url);
   const query = queryEl.value.trim();
-  if (!query) {
+  if (needsQuery && !query) {
     showHint('请先选中文字或输入内容');
     queryEl.focus();
     return;
